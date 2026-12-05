@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learn-mcp-step-02",
+  "main": "src/index.ts",
+  // Today's date in UTC. Node.js compatibility is on by default from 2026-08-04.
+  "compatibility_date": "2026-12-05",
+  "observability": { "enabled": true },
+  // Notes live in KV (namespace learn-mcp-step-02-notes), never in the Worker's memory.
+  "kv_namespaces": [{ "binding": "NOTES", "id": "f2f1f470df4f49ab847fcf34501c1f3b" }]
+}
