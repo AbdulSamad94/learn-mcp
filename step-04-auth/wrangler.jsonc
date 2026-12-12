@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learn-mcp-step-04",
+  "main": "src/index.ts",
+  // Today's date in UTC. Node.js compatibility is on by default from 2026-08-04.
+  "compatibility_date": "2026-12-06",
+  "observability": { "enabled": true },
+  // Better Auth imports "zod/v4" and our code imports "zod". Without this alias the bundle
+  // gets two Zod copies and the Worker fails at startup with "ZodLazy is not a constructor".
+  "alias": { "zod/v4": "zod" },
+  // Notes live in KV (namespace learn-mcp-step-04-notes), keyed per company and user.
+  "kv_namespaces": [{ "binding": "NOTES", "id": "4aab77b35207488d98d51dfe2bf5b878" }],
+  // D1 holds auth data only: users, sessions, companies, members, OAuth clients and tokens.
+  "d1_databases": [
+    {
+      "binding": "AUTH_DB",
+      "database_name": "learn-mcp-step-04-auth",
+      "database_id": "54b1bee0-b481-4be5-843d-3655f55ace36",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": { "BETTER_AUTH_URL": "https://learn-mcp-step-04.abdulsamad94.workers.dev" }
+}
